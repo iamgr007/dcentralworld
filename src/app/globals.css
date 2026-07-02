@@ -1,0 +1,177 @@
+/* ============================================================
+   dcentral.world — design tokens & global styles
+   Metaphor: the atlas. One map, many territories.
+   The umbrella of the dcentral federation.
+   Family: dcentralmusic / dcentralmind / dcentralenergy
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --paper: #f0e9d8;
+  --paper-deep: #e7dec9;
+  --ink: #1c1b18;
+  --ink-soft: #4a463d;
+  --ink-faint: #7a7365;
+  --rule: #cbc0a6;
+  --rule-light: #ddd4bd;
+
+  /* the atlas accent — deep overprint blue */
+  --atlas: #1b3a4e;
+  --atlas-soft: #35597a;
+
+  /* vertical accents (each territory keeps its own ink) */
+  --c-energy: #bf5b1d;
+  --c-music: #22436b;
+  --c-mind: #8b0000;
+  --c-edu: #3f7e78;
+  --c-health: #5c4d7d;
+  --c-wear: #6b7a2f;
+
+  --night: #17202a;
+  --night-raised: #22303f;
+  --on-night: #f0e9d8;
+  --on-night-muted: #a9b0ac;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--atlas); color: var(--paper); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.06; letter-spacing: -0.012em; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--font-mono); }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.nav-brand { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; text-decoration: none; }
+.nav-brand em { font-style: normal; color: var(--atlas-soft); }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a { text-decoration: none; font-size: 0.9375rem; font-weight: 500; color: var(--ink-soft); }
+.nav-links a:hover { color: var(--atlas); }
+.nav-cta { background: var(--ink); color: var(--paper) !important; padding: 8px 18px; border-radius: 4px; font-weight: 600; }
+.nav-cta:hover { background: var(--atlas); }
+
+/* ---------- hero ---------- */
+.hero { padding: 110px 0 80px; border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; }
+.hero-kicker {
+  font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--atlas); margin-bottom: 22px;
+}
+.hero h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); max-width: 14ch; }
+.hero h1 .accent { color: var(--atlas-soft); font-style: italic; font-weight: 600; }
+.hero-sub { max-width: 60ch; margin-top: 26px; font-size: 1.1875rem; color: var(--ink-soft); }
+.hero-actions { display: flex; gap: 16px; margin-top: 38px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: 1rem;
+  padding: 13px 26px; border-radius: 4px; border: 1.5px solid var(--ink); transition: all 0.15s ease;
+}
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover { background: var(--atlas); border-color: var(--atlas); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { border-color: var(--atlas); color: var(--atlas); }
+
+/* meridian decoration */
+.meridians { position: absolute; right: -180px; top: -80px; width: 560px; height: 560px; opacity: 0.35; pointer-events: none; }
+
+/* ---------- sections ---------- */
+.section { padding: 92px 0; border-bottom: 1px solid var(--rule); }
+.section-kicker {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px;
+}
+.section-kicker::before { content: "— "; color: var(--atlas); }
+.section h2 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 22ch; }
+.section-sub { max-width: 64ch; margin-top: 18px; color: var(--ink-soft); }
+
+/* ---------- territories grid ---------- */
+.territories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+.territory {
+  display: block; text-decoration: none; color: inherit;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--paper);
+  padding: 26px; position: relative; overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-top: 3px solid var(--t-accent, var(--atlas));
+}
+.territory:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(28, 27, 24, 0.12); }
+.territory .t-domain { font-family: var(--font-mono); font-size: 0.75rem; color: var(--t-accent, var(--atlas)); font-weight: 700; }
+.territory h3 { font-size: 1.375rem; margin: 10px 0 8px; }
+.territory p { font-size: 0.9063rem; color: var(--ink-soft); }
+.territory .t-status {
+  display: inline-block; margin-top: 16px; font-family: var(--font-mono);
+  font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid var(--rule); border-radius: 3px; padding: 3px 8px; color: var(--ink-faint);
+}
+.territory .t-status.live { border-color: var(--t-accent); color: var(--t-accent); font-weight: 700; }
+.territory .t-sector { position: absolute; top: 22px; right: 22px; font-family: var(--font-mono); font-size: 0.625rem; color: var(--ink-faint); letter-spacing: 0.1em; }
+
+/* horizon strip */
+.horizon {
+  margin-top: 22px; border: 1px dashed var(--rule); border-radius: 8px; padding: 20px 26px;
+  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+}
+.horizon .h-label { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+.horizon .h-item { font-size: 0.9375rem; color: var(--ink-soft); font-weight: 500; }
+.horizon .h-item::before { content: "· "; color: var(--atlas-soft); }
+
+/* ---------- principles (night section) ---------- */
+.principles { background: var(--night); color: var(--on-night); border-bottom: none; }
+.principles .section-kicker { color: var(--on-night-muted); }
+.principles .section-kicker::before { color: var(--on-night); }
+.principles h2 { color: var(--on-night); }
+.principles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 52px; background: rgba(240, 233, 216, 0.12); border-radius: 8px; overflow: hidden; }
+.principle { background: var(--night); padding: 30px; }
+.principle .p-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--on-night-muted); letter-spacing: 0.14em; }
+.principle h3 { font-size: 1.25rem; margin: 10px 0 8px; color: var(--on-night); }
+.principle p { font-size: 0.9375rem; color: var(--on-night-muted); }
+
+/* ---------- how it fits ---------- */
+.loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 52px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.loop > div { padding: 26px; border-right: 1px solid var(--rule); background: var(--paper); }
+.loop > div:last-child { border-right: none; }
+.loop .l-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--atlas); }
+.loop h3 { font-size: 1.125rem; margin: 8px 0 6px; }
+.loop p { font-size: 0.875rem; color: var(--ink-soft); }
+
+/* ---------- footer ---------- */
+.footer { padding: 56px 0 40px; background: var(--night); color: var(--on-night-muted); }
+.footer-inner { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.footer-brand { font-family: var(--font-display); font-weight: 900; font-size: 1.375rem; color: var(--on-night); }
+.footer-brand em { font-style: normal; color: var(--atlas-soft); }
+.footer p { font-size: 0.875rem; max-width: 40ch; margin-top: 10px; }
+.footer-col h4 { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; font-weight: 500; }
+.footer-col a { display: block; text-decoration: none; font-size: 0.9375rem; color: var(--on-night); margin-bottom: 8px; }
+.footer-col a:hover { color: var(--atlas-soft); }
+.footer-bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(240, 233, 216, 0.12); font-family: var(--font-mono); font-size: 0.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 950px) {
+  .territories { grid-template-columns: 1fr 1fr; }
+  .loop { grid-template-columns: 1fr 1fr; }
+  .loop > div { border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+  .territories, .principles-grid, .loop { grid-template-columns: 1fr; }
+  .nav-links a:not(.nav-cta) { display: none; }
+}
